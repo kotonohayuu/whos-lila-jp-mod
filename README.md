@@ -5,7 +5,7 @@ Windows PC 版『Who's Lila?』を日本語でプレイするための非公式�
 
 ## ダウンロード
 
-最新の配布ファイル（`WhosLilaJP_v0.2.0.zip`）は、以下の Releases ページからダウンロードできます。
+最新の配布ZIP（`WhosLilaJP_v*.zip`）は、以下の Releases ページからダウンロードできます。
 
 👉 **[Releases ページ（最新版）](https://github.com/kotonohayuu/whos-lila-jp-mod/releases/latest)**
 
@@ -18,7 +18,7 @@ Windows PC 版『Who's Lila?』を日本語でプレイするための非公式�
 ## 導入手順
 
 1. 念のため、既存のセーブデータのバックアップを推奨します。
-2. [Releases](https://github.com/kotonohayuu/whos-lila-jp-mod/releases/latest) から `WhosLilaJP_v0.2.0.zip` をダウンロードし、解凍します。
+2. [Releases](https://github.com/kotonohayuu/whos-lila-jp-mod/releases/latest) から最新の配布ZIP（`WhosLilaJP_v*.zip`）をダウンロードし、解凍します。
 3. 解凍した中にある `BepInEx` フォルダを、『Who's Lila?』のインストールフォルダ（`WhosLila.exe` がある場所）へそのままコピーして統合します。
 
    配置後の構成例：
@@ -42,6 +42,7 @@ Windows PC 版『Who's Lila?』を日本語でプレイするための非公式�
 
 - **フォント**：ゲーム内蔵の日本語対応フォント（`GnuUnifontFull-Pm9P`）を優先して使用し、見つからない環境では Windows 標準フォント（`Yu Gothic` / `Meiryo` / `MS Gothic`）をフォールバックとして使用します。
 - **住所表記**：ゲーム内のアドレス検索欄は英語の住所文字列を照合キーとしているため、場所の名前（「自宅」「学校」など）のみを日本語化し、通り名・番地の表記（`12740 Birthwood St` など）は仕様上、英語表記のまま維持しています。
+- **書類・ポスター画像上の表記**：ターニャの行方不明ポスターや基本感情メモなど、低解像度の書類画像上に直接文字を重ねる箇所は、文字潰れ防止のためあえて英語表記のまま維持しています。
 - ゲーム本体のアップデート等により、正常に動作しなくなる場合があります。
 
 ## ソースコード構成

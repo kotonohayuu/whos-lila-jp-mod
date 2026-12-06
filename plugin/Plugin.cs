@@ -17,7 +17,7 @@ namespace WhosLilaJP
     {
         public const string PluginGuid = "com.whoslila.jp";
         public const string PluginName = "WhosLilaJP";
-        public const string PluginVersion = "0.2.0";
+        public const string PluginVersion = "0.2.1";
 
         private static ManualLogSource _log;
         private static string _jaScriptText;
@@ -308,9 +308,9 @@ namespace WhosLilaJP
                 return new[]
                 {
                     "私は……",
-                    "もう使われなくなったフィルムのリール",
+                    "打ち捨てられたフィルムのリール",
                     "あなたが私に意識を向けている限り、私は存在する",
-                    "……怖くてたまらないのだ"
+                    "……怖くてたまらない"
                 };
             }
 
@@ -319,7 +319,7 @@ namespace WhosLilaJP
             {
                 return new[]
                 {
-                    "君の心……それは……",
+                    "君の心は……",
                     "ある意味で、探偵のようなものだ"
                 };
             }
@@ -330,7 +330,7 @@ namespace WhosLilaJP
                 return new[]
                 {
                     "そうだ。",
-                    "機械と私はひとつであり、同じものだ"
+                    "機械と私はひとつ――同じ存在だ"
                 };
             }
 
@@ -343,7 +343,7 @@ namespace WhosLilaJP
                 {
                     "ここは……",
                     "場所と呼べるようなところではない",
-                    "思考の構造が崩れ落ちた果てに辿り着く状態だ"
+                    "思考の枠組みが崩れ落ちた先に辿り着く状態だ"
                 };
             }
 
@@ -351,9 +351,9 @@ namespace WhosLilaJP
             {
                 return new[]
                 {
-                    "それは時間ではなく……",
-                    "むしろ、ひとつの場所だ……",
-                    "どちらも反転している。それを忘れるな"
+                    "時間ではなく……",
+                    "むしろ、ある場所のことだ……",
+                    "どちらも反転している――忘れるな"
                 };
             }
 
@@ -364,8 +364,8 @@ namespace WhosLilaJP
                 return new[]
                 {
                     "あなたこそ、仮面を外すべきだ。",
-                    "それは真か？",
-                    "もう時間だ。あなた以外の誰もが変装を脱ぎ捨てた。",
+                    "ほう、そうか？",
+                    "もうその時だ。あなた以外の者は皆、変装を脱ぎ捨てた。",
                     "私は仮面などつけていない。",
                     "仮面がないだと？ 仮面がないだと！"
                 };
@@ -376,7 +376,7 @@ namespace WhosLilaJP
                 return new[]
                 {
                     "恥を知れ！",
-                    "皇帝など変装したペテン師に過ぎない！",
+                    "皇帝など変装したペテン師にすぎない！",
                     "やつの語る真実は、ただひとつの目的のためにある――お前を誤った道へ導くことだ",
                     "他の連中もみな同じだ"
                 };
@@ -387,7 +387,7 @@ namespace WhosLilaJP
                 return new[]
                 {
                     "彼の亡骸はその下に……",
-                    "彼の手は、森の腹の底を掴んでいる"
+                    "その手は、森の腹の底を掴んでいる"
                 };
             }
 
@@ -395,7 +395,7 @@ namespace WhosLilaJP
             {
                 return new[]
                 {
-                    "そもそも気にする必要などあるだろうか？ 彼女が問いそのものにすぎないのなら",
+                    "彼女が問いそのものにすぎないのなら、そもそも気にする必要などあるだろうか？",
                     "見つけたものはすべて無駄だったと言うのか？",
                     "そうは思わない。花は枯れるために咲くのだから",
                     "頭の中で組み上げられる仮想の機械も同じことだ",
