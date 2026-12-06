@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.zip
+*.dll
+*.pdb
+*.log
+配布用_*/
+extracted/
