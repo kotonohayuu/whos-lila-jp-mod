@@ -297,9 +297,9 @@ namespace WhosLilaJP
             recognized = true;
 
             if (upper == "WHO'S LILA?" || upper == "WHO IS LILA?" || upper == "WHO IS LILA" || upper == "WHO'S LILA" || upper == "WHOSLILA"
-                || (normJa.Contains("ライラ") && (normJa.Contains("誰") || normJa.Contains("だれ") || normJa.Contains("何者"))))
+                || ((normJa.Contains("リラ") || normJa.Contains("ライラ")) && (normJa.Contains("誰") || normJa.Contains("だれ") || normJa.Contains("何者"))))
             {
-                return new[] { "ライラとは、「ライラとは誰か」という謎そのものだ" };
+                return new[] { "リラとは、「リラとは誰か」という謎そのものだ" };
             }
 
             if (upper == "WHO ARE YOU?" || upper == "WHO ARE YOU"
