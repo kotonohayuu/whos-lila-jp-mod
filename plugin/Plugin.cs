@@ -17,7 +17,7 @@ namespace WhosLilaJP
     {
         public const string PluginGuid = "com.whoslila.jp";
         public const string PluginName = "WhosLilaJP";
-        public const string PluginVersion = "0.2.1";
+        public const string PluginVersion = "0.2.2";
 
         private static ManualLogSource _log;
         private static string _jaScriptText;
@@ -27,6 +27,35 @@ namespace WhosLilaJP
         private static readonly HashSet<int> _patchedFontIds = new HashSet<int>();
         private static bool _globalFallbackPatched;
         private static bool _loggedTextReplace;
+        private static readonly Dictionary<int, TextFitDefaults> _textFitDefaults = new Dictionary<int, TextFitDefaults>();
+
+        private static readonly HashSet<string> _excludedLocalizerHeaders = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "MissingPerson",
+            "TanyaKennedyMissing",
+            "BasicEmotions",
+            "HappyNote",
+            "SadNote",
+            "AngryNote",
+            "WowNote",
+            "EwNote",
+            "FearNote"
+        };
+
+        private static readonly HashSet<string> _singleLineFitHeaders = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Overwrite",
+            "AreYouSure"
+        };
+
+        private struct TextFitDefaults
+        {
+            public float FontSize;
+            public bool AutoSizing;
+            public float FontSizeMin;
+            public float FontSizeMax;
+            public bool WordWrapping;
+        }
 
         private void Awake()
         {
@@ -179,6 +208,59 @@ namespace WhosLilaJP
             }
         }
 
+        internal static void FitTextToRect(TMP_Text tmp, string textToMeasure, float minRatio, bool forceSingleLine)
+        {
+            if (tmp == null || string.IsNullOrEmpty(textToMeasure))
+            {
+                return;
+            }
+
+            Rect rect = tmp.rectTransform != null ? tmp.rectTransform.rect : Rect.zero;
+            if (rect.width <= 10f || rect.height <= 10f)
+            {
+                return;
+            }
+
+            int id = tmp.GetInstanceID();
+            if (!_textFitDefaults.TryGetValue(id, out TextFitDefaults defaults))
+            {
+                defaults = new TextFitDefaults
+                {
+                    FontSize = tmp.fontSize,
+                    AutoSizing = tmp.enableAutoSizing,
+                    FontSizeMin = tmp.fontSizeMin,
+                    FontSizeMax = tmp.fontSizeMax,
+                    WordWrapping = tmp.enableWordWrapping
+                };
+                _textFitDefaults[id] = defaults;
+            }
+
+            tmp.enableAutoSizing = false;
+            tmp.fontSize = defaults.FontSize;
+            tmp.enableWordWrapping = forceSingleLine ? false : defaults.WordWrapping;
+
+            Vector2 pref = tmp.GetPreferredValues(textToMeasure, rect.width, rect.height);
+            bool overflows = forceSingleLine
+                ? (pref.x > rect.width - 2f || pref.y > rect.height - 1f)
+                : (pref.y > rect.height - 1f || (!defaults.WordWrapping && pref.x > rect.width - 1f));
+
+            if (overflows)
+            {
+                tmp.enableWordWrapping = forceSingleLine ? false : defaults.WordWrapping;
+                tmp.enableAutoSizing = true;
+                tmp.fontSizeMax = defaults.FontSize;
+                tmp.fontSizeMin = Mathf.Max(8f, defaults.FontSize * minRatio);
+            }
+            else
+            {
+                tmp.enableAutoSizing = defaults.AutoSizing;
+                tmp.fontSize = defaults.FontSize;
+                tmp.fontSizeMin = defaults.FontSizeMin;
+                tmp.fontSizeMax = defaults.FontSizeMax;
+                tmp.enableWordWrapping = defaults.WordWrapping;
+            }
+        }
+
         private static class Patches
         {
             [HarmonyPatch(typeof(UniversalLocalizer), "ApplyAsset")]
@@ -238,6 +320,79 @@ namespace WhosLilaJP
             private static void TextLocalizer_UpdateScript_Prefix()
             {
                 EnsureJapaneseFont();
+            }
+
+            [HarmonyPatch(typeof(TextLocalizer), "UpdateScript")]
+            [HarmonyPostfix]
+            private static void TextLocalizer_UpdateScript_Postfix(TextLocalizer __instance)
+            {
+                if (UniversalLocalizer.currentLanguage != Language.English || __instance == null || string.IsNullOrEmpty(_jaScriptText))
+                {
+                    return;
+                }
+
+                try
+                {
+                    TMP_Text tmp = Traverse.Create(__instance).Field("text").GetValue<TMP_Text>();
+                    string header = Traverse.Create(__instance).Field("Header").GetValue<string>() ?? string.Empty;
+                    if (tmp == null || _excludedLocalizerHeaders.Contains(header))
+                    {
+                        return;
+                    }
+
+                    bool singleLine = _singleLineFitHeaders.Contains(header);
+                    FitTextToRect(tmp, tmp.text, singleLine ? 0.40f : 0.55f, singleLine);
+                }
+                catch (Exception ex)
+                {
+                    _log.LogError($"TextLocalizer_UpdateScript_Postfix failed: {ex}");
+                }
+            }
+
+            [HarmonyPatch(typeof(TextManager), "IPrint")]
+            [HarmonyPrefix]
+            private static void TextManager_IPrint_Prefix(TextManager __instance, Line text)
+            {
+                if (UniversalLocalizer.currentLanguage != Language.English || __instance == null || text == null || string.IsNullOrEmpty(_jaScriptText))
+                {
+                    return;
+                }
+
+                try
+                {
+                    TextMeshProUGUI ugui = Traverse.Create(__instance).Field("ugui").GetValue<TextMeshProUGUI>();
+                    if (ugui != null && !string.IsNullOrEmpty(text.line))
+                    {
+                        FitTextToRect(ugui, text.line, 0.65f, false);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _log.LogError($"TextManager_IPrint_Prefix failed: {ex}");
+                }
+            }
+
+            [HarmonyPatch(typeof(TextManager), "HandleName")]
+            [HarmonyPostfix]
+            private static void TextManager_HandleName_Postfix(TextManager __instance)
+            {
+                if (UniversalLocalizer.currentLanguage != Language.English || __instance == null || string.IsNullOrEmpty(_jaScriptText))
+                {
+                    return;
+                }
+
+                try
+                {
+                    TextMeshProUGUI uName = Traverse.Create(__instance).Field("u_name").GetValue<TextMeshProUGUI>();
+                    if (uName != null && !string.IsNullOrEmpty(uName.text))
+                    {
+                        FitTextToRect(uName, uName.text, 0.60f, true);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _log.LogError($"TextManager_HandleName_Postfix failed: {ex}");
+                }
             }
 
             [HarmonyPatch(typeof(CorruptedManager), "Ask")]
