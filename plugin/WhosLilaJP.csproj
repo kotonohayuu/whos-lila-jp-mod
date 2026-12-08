@@ -41,4 +41,9 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\budoux-ja.model" LogicalName="WhosLilaJP.budoux-ja.model" />
+    <EmbeddedResource Include="Resources\no-break-words.txt" LogicalName="WhosLilaJP.no-break-words.txt" />
+  </ItemGroup>
 </Project>
