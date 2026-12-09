@@ -56,7 +56,8 @@ Windows PC 版『Who's Lila?』を日本語でプレイするための非公式�
 
 ## 免責事項・著作権
 
-- 本 MOD は非公式のファンメイド MOD であり、開発元とは無関係です。
-- 『Who's Lila?』の著作権および知的財産権は原著作者（Garage Heathen）に帰属します。
+- 本 MOD は非公式のファンメイドプロジェクトであり、開発元（Garage Heathen）とは無関係です。
+- 本 MOD の日本語翻訳およびプラグインコードの作成には、生成 AI ツールを使用しています（開発者である Garage Heathen 氏より、非公式ファンプロジェクトであることおよび AI 利用を明記する条件のもと公開許可をいただいています）。
+- 『Who's Lila?』の著作権および知的財産権は原著作者（Garage Heathen）に帰属します。プレイにはゲーム本編の購入が必要です（[Steam ストアページ](https://store.steampowered.com/app/1697700/Whos_Lila/)）。
 - 本 MOD の文節改行機能には Google BudouX（Apache License 2.0、`LICENSE-BudouX.txt` 同梱）の日本語モデルおよび実装を利用しています。
 - 本 MOD の導入・利用によって生じたいかなる損害についても、制作者は責任を負いかねます。すべて自己責任にてご利用ください。
